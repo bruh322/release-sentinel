@@ -1,0 +1,26 @@
+name: Release Sentinel
+description: Check that a release tag, package version, and changelog entry agree.
+inputs:
+  tag:
+    description: Release tag to validate. Defaults to the current GitHub ref name.
+    required: false
+    default: ""
+  path:
+    description: Project directory to inspect.
+    required: false
+    default: "."
+  changelog:
+    description: Changelog path, relative to the project directory.
+    required: false
+    default: "CHANGELOG.md"
+runs:
+  using: composite
+  steps:
+    - name: Check release metadata
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}/src
+        RELEASE_SENTINEL_TAG: ${{ inputs.tag || github.ref_name }}
+        RELEASE_SENTINEL_PATH: ${{ inputs.path }}
+        RELEASE_SENTINEL_CHANGELOG: ${{ inputs.changelog }}
+      run: python3 -m release_sentinel
