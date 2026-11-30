@@ -75,7 +75,7 @@ def has_release_notes(changelog_text: str, version: str) -> bool:
         meaningful_lines = [
             line.strip()
             for line in text.splitlines()
-            if line.strip() and not re.fullmatch(r"#{1,6}\s*", line.strip())
+            if line.strip() and not re.match(r"^#{1,6}(?:\s+|$)", line.strip())
         ]
         return bool(meaningful_lines)
     return False
@@ -176,3 +176,4 @@ def results_as_json(results: list[CheckResult]) -> str:
         },
         indent=2,
     )
+
